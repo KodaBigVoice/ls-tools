@@ -21,14 +21,14 @@ a.lk,button.lk{background:none;border:0;padding:0;color:inherit;font-weight:700;
 a.lk:hover,button.lk:hover{color:var(--popd)}
 
 /* header */
-header{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;padding:26px 48px 16px;border-bottom:2px solid var(--ink);flex-wrap:wrap}
-.brand{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap}
-.brand h1{margin:0;font-size:50px;font-weight:800;letter-spacing:-1.3px;line-height:1}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 36px 14px;border-bottom:2px solid var(--ink);flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.brand h1{margin:0;font-size:42px;font-weight:800;letter-spacing:-1.1px;line-height:1}
 .brand h1{display:flex;align-items:center;gap:14px}
 .logo{display:inline-grid;place-items:center;width:52px;height:52px;background:var(--pop);color:var(--ink);font-style:normal;font-weight:800;font-size:40px;line-height:1;letter-spacing:0;padding-bottom:4px;box-sizing:border-box}
 .brand .tag{font-size:13px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--soft)}
 .clock{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.ctime{font-size:38px;font-weight:600;font-variant-numeric:lining-nums tabular-nums;line-height:1}
+.ctime{font-size:32px;font-weight:600;font-variant-numeric:lining-nums tabular-nums;line-height:1}
 .cday{font-size:15px;font-weight:700;color:var(--soft)}
 .cday.pretend,.ctime.pretend{color:var(--red)}
 .obtn{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:800;color:var(--ink);background:var(--bg);border:2px solid var(--ink);padding:9px 14px;min-height:44px}
@@ -135,6 +135,15 @@ main{padding:26px 48px 18px;max-width:1800px;margin:0 auto}
 .dweek>b{font-size:17px;margin-bottom:4px}
 .dweek>div{display:flex;justify-content:space-between;gap:10px;padding:6px 2px;border-bottom:1px solid #EEF2F3;font-size:14px;font-weight:700}
 .dweek>div>span:first-child{font-weight:800;white-space:nowrap}
+#loadov{position:fixed;inset:0;z-index:100;background:rgba(250,250,246,.94);display:grid;place-items:center}
+#loadov[hidden]{display:none}
+#loadov>div{display:flex;flex-direction:column;align-items:center;gap:14px;color:var(--ink)}
+#loadov .logo{width:56px;height:56px;font-size:42px}
+#loadov b{font-size:24px;font-weight:700}
+#loadov i{width:160px;height:4px;background:var(--popl);position:relative;overflow:hidden}
+#loadov i::after{content:'';position:absolute;inset:0;width:40%;background:var(--ink);animation:ldslide 1s ease-in-out infinite}
+@keyframes ldslide{0%{left:-40%}100%{left:100%}}
+@media (prefers-reduced-motion:reduce){#loadov i::after{animation:none;width:100%}}
 .dutynow{background:#FFF3D6;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;gap:12px;color:#7A4E00}
 .dutynow .k{display:block;font-size:11px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase}
 .dutynow b{font-size:24px;font-weight:700;color:var(--ink)}
@@ -162,6 +171,8 @@ main{padding:26px 48px 18px;max-width:1800px;margin:0 auto}
 .dchip span{display:block;font-size:11px;font-weight:700;opacity:.75}
 .dchip:hover{border-color:var(--ink)}
 .dchip.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.dchip.cur{border-color:var(--ink);box-shadow:inset 0 -4px 0 var(--pop)}
+.dchip.now{margin-right:4px}
 .dlist2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;border-top:2px solid var(--ink)}
 .dlist2.wk{grid-template-columns:1fr}
 .drow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:11px 4px;border-bottom:1px solid #EEF2F3}
@@ -295,7 +306,10 @@ details.ck>summary::-webkit-details-marker{display:none}
 .wleg i{display:inline-block;width:16px;height:10px;margin-right:6px;vertical-align:middle}
 .wleg .more{margin-left:auto}
 .pages{display:flex;gap:6px;align-self:center}
-.pages button{font-size:19px;font-weight:600;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:6px 16px;min-height:42px}
+.pages button{font-size:17px;font-weight:600;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:5px 13px;min-height:40px;white-space:nowrap}
+header .logo{width:44px;height:44px;font-size:34px}
+.clock{flex-wrap:nowrap}
+@media (max-width:1400px){ .obtn .lab{display:none} .obtn{padding:9px 11px} header{padding-left:24px;padding-right:24px} }
 .pages button.on{background:var(--ink);border-color:var(--ink);color:var(--bg);font-weight:700}
 /* free rooms */
 .freep{background:var(--card);border:2px solid var(--ink);padding:20px;display:flex;flex-direction:column;gap:14px;min-width:0}
@@ -669,7 +683,7 @@ table.tt input:focus{outline:none;border-color:var(--ink)}
 
 <script>
 'use strict';
-const BUILD='5 Dec 2026, 21:24';
+const BUILD='5 Dec 2026, 21:42';
 /* ============================ basics ============================ */
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1532,13 +1546,13 @@ function renderDuty(){ const el=$('#dutyp'); if(!el||!IDX) return;
   const at=nowAt(), L=IDX.duty.list, days=DAYS.filter(d=>L.some(x=>x.d===d));
   const blocks=[...new Map(L.filter(x=>x.d===DUTY.d).sort((p,q)=>p.a-q.a).map(x=>[x.bid,x])).values()];
   if(!blocks.some(b=>b.bid===DUTY.bid)) DUTY.bid=blocks[0]?.bid||null;
-  const sel=blocks.find(b=>b.bid===DUTY.bid), isNow=sel&&DUTY.d===at.d&&at.m>=sel.a&&at.m<sel.b;
-  const title=DUTY.q?'Duties this week':isNow?'On duty now':sel?'On duty · '+sel.name:'On duty';
-  const sub=DUTY.q?'':isNow?`${esc(sel.name)} · ${fmt(sel.a)}–${fmt(sel.b)} · ${dur(sel.b-at.m)} left`:sel?`${DAYNAME[DUTY.d]} · ${fmt(sel.a)}–${fmt(sel.b)}`:'';
+  const sel=blocks.find(b=>b.bid===DUTY.bid), isNow=sel&&DUTY.d===at.d&&at.m>=sel.a&&at.m<sel.b, later=sel&&DUTY.d===at.d&&sel.a>at.m;
+  const title=DUTY.q?'Duties this week':isNow?'On duty now':DUTY.auto&&sel?'Next on duty · '+sel.name:sel?'On duty · '+sel.name:'On duty';
+  const sub=DUTY.q?'':isNow?`${esc(sel.name)} · ${fmt(sel.a)}–${fmt(sel.b)} · ${dur(sel.b-at.m)} left`:sel?`${later?'Today':DAYNAME[DUTY.d]} · ${fmt(sel.a)}–${fmt(sel.b)}${later?` · in ${dur(sel.a-at.m)}`:''}`:'';
   el.innerHTML=`<div class="dhead"><h2 class="fr">${title}</h2><span class="dsub">${sub}</span>
       <label class="dq"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input class="fr" id="q-du" placeholder="A place or a teacher…" value="${esc(DUTY.q)}" autocomplete="off" spellcheck="false" aria-label="Search duties"><button class="clr" data-duclr="1"${DUTY.q?'':' hidden'} aria-label="Clear">×</button></label></div>
-    <div class="dchips"${DUTY.q?' hidden':''}><select id="du-day" aria-label="Day">${days.map(d=>`<option value="${d}"${d===DUTY.d?' selected':''}>${d===at.d&&!PRETEND?'Today':DAYNAME[d]}</option>`).join('')}</select>
-      ${blocks.map(b=>`<button class="dchip${b.bid===DUTY.bid?' on':''}" data-dub="${esc(b.bid)}">${esc(b.name)}<span>${fmt(b.a)}–${fmt(b.b)}</span></button>`).join('')}</div>
+    <div class="dchips"${DUTY.q?' hidden':''}><button class="dchip now${DUTY.auto?' on':''}" data-dunow="1" title="Whoever is on duty now — or the next duty">Now<span>${isNow?'on duty':'next up'}</span></button><select id="du-day" aria-label="Day">${days.map(d=>`<option value="${d}"${d===DUTY.d?' selected':''}>${d===at.d&&!PRETEND?'Today':DAYNAME[d]}</option>`).join('')}</select>
+      ${blocks.map(b=>`<button class="dchip${b.bid===DUTY.bid&&!DUTY.auto?' on':b.bid===DUTY.bid?' cur':''}" data-dub="${esc(b.bid)}">${esc(b.name)}<span>${fmt(b.a)}–${fmt(b.b)}</span></button>`).join('')}</div>
     <div id="dulist"></div><div class="note">From the duty rota in the timetable file, so swaps made on the day won’t show.</div>`;
   renderDutyList(); }
 function renderDutyList(){ const el=$('#dulist'); if(!el) return; const L=IDX.duty.list, q=norm(DUTY.q);
@@ -1551,6 +1565,7 @@ function renderDutyList(){ const el=$('#dulist'); if(!el) return; const L=IDX.du
 function wireDuty(){ const el=$('#dutyp'); if(!el) return;
   el.addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return;
     if(b.dataset.dub){ DUTY.bid=b.dataset.dub; DUTY.auto=false; renderDuty(); }
+    else if(b.dataset.dunow){ DUTY.auto=true; DUTY.q=''; renderDuty(); }
     else if(b.dataset.duclr){ DUTY.q=''; renderDuty(); $('#q-du').focus(); } });
   el.addEventListener('change',e=>{ if(e.target.id==='du-day'){ DUTY.d=e.target.value; DUTY.bid=null; DUTY.auto=false; renderDuty(); } });
   el.addEventListener('input',e=>{ if(e.target.id!=='q-du') return; const had=!!DUTY.q; DUTY.q=e.target.value.trim();
@@ -1838,11 +1853,16 @@ function enterApp(){ buildIndex();
   const ft=$('#forget'); ft.textContent=FROM_MS?'Sign out':'Close & forget this file';
   $('#srcnote').textContent=FROM_MS?` Loaded from SharePoint${FROM_MS.modified?' (updated '+new Date(FROM_MS.modified).toLocaleDateString('en-GB',{day:'numeric',month:'short'})+')':''}; nothing is stored on this device. `:' The timetable stays on this device; nothing is uploaded. '; $('#gate').hidden=true; $('#app').hidden=false; $('#foot').hidden=false; $('#adminbtn').hidden=false; buildMain(); tick();
   setTimeout(()=>$('#q-p')?.focus(),50); }
+// a plain "loading" cover, shown before slow work so it appears straight away
+async function loading(msg){ let o=$('#loadov'); if(!o){ o=document.createElement('div'); o.id='loadov'; o.innerHTML='<div><span class="logo" aria-hidden="true">?</span><b class="fr"></b><i></i></div>'; document.body.appendChild(o); }
+  o.querySelector('b').textContent=msg; o.hidden=false; await new Promise(r=>requestAnimationFrame(()=>setTimeout(r,30))); }
+const loaded=()=>{ const o=$('#loadov'); if(o) o.hidden=true; };
 async function tryOpen(text,pw,fromStore){
+  if(pw) await loading('Opening the timetable…');
   try{ const {pack,enc}=await openFile(text,pw); PACK=pack;
     if(!fromStore){ if(enc&&$('#remember').checked) await kv('put','file',text); }
-    enterApp(); }
-  catch(e){ if(e.needpw){ PENDING=text; $('#remember').parentElement.hidden=!!fromStore; showGate('pw'); return; }
+    enterApp(); loaded(); }
+  catch(e){ loaded(); if(e.needpw){ PENDING=text; $('#remember').parentElement.hidden=!!fromStore; showGate('pw'); return; }
     if(e.badpw){ showGate('pw','Wrong password — try again.'); $('#pw').select(); return; }
     showGate('load',e.message); }
 }
@@ -1997,9 +2017,9 @@ function wireAdmin(P,S,sec){
   on('aopen','onclick',()=>$('#aopenf').click());
   on('aopenf','onchange',async e=>{ const f=e.target.files[0]; e.target.value=''; if(!f) return; const text=await f.text();
     if(/"app"\s*:\s*"where-is-import"/.test(text.slice(0,80))){ await loadImportFile(f); return; }
-    try{ let r; try{ r=await openFile(text,null); }catch(er){ if(!er.needpw) throw er; const pw=prompt('Password for this file:'); if(pw==null) return; r=await openFile(text,pw); }
-      PACK=r.pack; A_FILE=f.name; A_DIRTY=false; A_SEC='files'; buildIndex(); renderAdmin(); toast('Opened '+f.name); }
-    catch(er){ toast(er.message||'Couldn’t open that file'); } });
+    try{ let r; try{ r=await openFile(text,null); }catch(er){ if(!er.needpw) throw er; const pw=prompt('Password for this file:'); if(pw==null) return; await loading('Opening '+f.name+'…'); r=await openFile(text,pw); }
+      PACK=r.pack; A_FILE=f.name; A_DIRTY=false; A_SEC='files'; buildIndex(); renderAdmin(); loaded(); toast('Opened '+f.name); }
+    catch(er){ loaded(); toast(er.message||'Couldn’t open that file'); } });
   on('anew','onclick',()=>{ if((P.pupils.length||P.teachers.length||P.rooms.length)&&!confirm('Start a new, empty file? Anything you haven’t saved will be lost.')) return;
     PACK=emptyPack(); try{ const pr=JSON.parse(ls.get('nfpreset')||'[]'); if(pr.length) PACK.settings.notFree=pr; const hs=JSON.parse(ls.get('hspreset')||'[]'); if(hs.length) PACK.settings.hiddenSets=hs; }catch(e){}
     A_FILE=''; A_DIRTY=false; A_SEC='files'; buildIndex(); renderAdmin(); });
@@ -2192,9 +2212,9 @@ async function readImport(text,pw){ let f; try{ f=JSON.parse(text); }catch(e){ t
   else z=unb64(f.data);
   const d=JSON.parse(new TextDecoder().decode(await gz(z,false))); if(d.type!=='find-import') throw new Error('That isn’t a Timetable Maker export.'); return d; }
 async function loadImportFile(f){ const text=await f.text(); let d;
-  try{ try{ d=await readImport(text,null); }catch(e){ if(!e.needpw) throw e; const pw=prompt('Password for this Timetable Maker export:'); if(pw==null) return; d=await readImport(text,pw); } }
-  catch(e){ toast(e.message||'Couldn’t read that file'); return; }
-  IMP={file:f.name,d,dec:{},plan:planImport(d)}; A_SEC='import'; renderAdmin(); scrollTo(0,0); }
+  try{ try{ d=await readImport(text,null); }catch(e){ if(!e.needpw) throw e; const pw=prompt('Password for this Timetable Maker export:'); if(pw==null) return; await loading('Reading the Timetable Maker export…'); d=await readImport(text,pw); } }
+  catch(e){ loaded(); toast(e.message||'Couldn’t read that file'); return; }
+  IMP={file:f.name,d,dec:{},plan:planImport(d)}; A_SEC='import'; renderAdmin(); loaded(); scrollTo(0,0); }
 const nTitle=s=>String(s||'').replace(/\./g,'').replace(/\s+/g,' ').trim().toLowerCase();
 function planImport(d){ const P=PACK, out={pup:[],tch:[],room:[],pNew:[],pMiss:[],tNew:[],tMiss:[],clash:[],pclash:[]};
   // pupils
@@ -2291,7 +2311,7 @@ function wireImport(ap){ const fi=$('#impf'); if(fi) fi.onchange=e=>{ const f=e.
     ['dragleave','drop'].forEach(ev=>dr.addEventListener(ev,e=>{ e.preventDefault(); dr.classList.remove('over'); })); dr.addEventListener('drop',e=>{ const f=e.dataTransfer.files[0]; if(f) loadImportFile(f); }); }
   ap.querySelectorAll('[data-idec]').forEach(b=>b.onclick=()=>{ const [k,i]=b.dataset.idec.split('|'); IMP.dec[k]=+i; if(k.startsWith('tc:')) IMP.plan=planImport(IMP.d); renderAdmin(); });
   ['icancel','icancel2'].forEach(id=>{ const b=$('#'+id); if(b) b.onclick=()=>{ IMP=null; renderAdmin(); }; });
-  const a=$('#iapply'); if(a) a.onclick=()=>{ if(confirm('Apply the import? You can still close Admin without saving if something looks wrong.')) applyImport(); }; }
+  const a=$('#iapply'); if(a) a.onclick=async()=>{ if(!confirm('Apply the import? You can still close Admin without saving if something looks wrong.')) return; await loading('Applying the import…'); try{ applyImport(); } finally{ loaded(); } }; }
 
 /* =================== Microsoft sign-in (SharePoint) =================== */
 // Filled in once IT has registered the app. Leave tenant/clientId empty to switch sign-in off.
